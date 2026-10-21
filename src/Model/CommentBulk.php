@@ -3,6 +3,7 @@
 namespace Foolz\FoolFuuka\Model;
 
 
+#[\AllowDynamicProperties]
 class CommentBulk implements \JsonSerializable
 {
     /**
@@ -22,11 +23,11 @@ class CommentBulk implements \JsonSerializable
 
     /**
      * @param Radix $radix
-     * @param CommentData $comment
-     * @param MediaData $media
+     * @param CommentData|null $comment
+     * @param MediaData|null $media
      * @return static
      */
-    public static function forge(Radix $radix, CommentData $comment = null, MediaData $media = null)
+    public static function forge(Radix $radix, ?CommentData $comment = null, ?MediaData $media = null)
     {
         $new = new static();
         $new->radix = $radix;
@@ -41,6 +42,7 @@ class CommentBulk implements \JsonSerializable
      *
      * @return array|mixed
      */
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         $array = $this->comment->export();

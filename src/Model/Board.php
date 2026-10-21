@@ -19,6 +19,7 @@ class BoardMissingOptionsException extends BoardException {}
 /**
  * Deals with all the data in the board tables
  */
+#[\AllowDynamicProperties]
 class Board extends Model
 {
     use PlugSuit;
@@ -306,7 +307,7 @@ class Board extends Model
      *
      * @return  \Foolz\FoolFuuka\Model\Board  The current object
      */
-    protected function p_setRadix(Radix $radix = null)
+    protected function p_setRadix(?Radix $radix = null)
     {
         $this->radix = $radix;
 

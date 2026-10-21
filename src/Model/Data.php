@@ -2,7 +2,7 @@
 
 namespace Foolz\FoolFuuka\Model;
 
-
+#[\AllowDynamicProperties]
 class Data {
 
     /**

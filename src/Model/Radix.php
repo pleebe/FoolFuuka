@@ -8,6 +8,7 @@ use Foolz\FoolFrame\Model\Model;
 use Foolz\FoolFrame\Model\Preferences;
 use Symfony\Component\Validator\Constraints as Assert;
 
+#[\AllowDynamicProperties]
 class Radix extends Model
 {
     /*

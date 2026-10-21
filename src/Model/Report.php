@@ -54,6 +54,7 @@ class ReportSubmitterBannedException extends ReportException {}
 /**
  * Manages Reports
  */
+#[\AllowDynamicProperties]
 class Report extends Model
 {
 

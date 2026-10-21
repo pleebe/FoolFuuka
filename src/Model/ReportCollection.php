@@ -138,8 +138,10 @@ class ReportCollection extends Model
         try {
             $this->grouped = Cache::item('foolfuuka.model.report.preload.grouped')->get();
         } catch (\OutOfBoundsException $e) {
+            // Fixed for modern MySQL (ONLY_FULL_GROUP_BY)
+            // We only need to know *which* threads have reports for nav/mod indicators.
             $this->grouped = $this->dc->qb()
-                ->select('*')
+                ->select('board_id, doc_id')
                 ->from($this->dc->p('reports'), 'r')
                 ->groupBy('board_id','doc_id')
                 ->execute()

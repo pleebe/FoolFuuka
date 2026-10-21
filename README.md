@@ -1,11 +1,27 @@
-FoolFuuka
-=========
+# FoolFuuka
 
-FoolFuuka was designed to accomplish two different goals:
+FoolFuuka is an imageboard archiving application (commonly used as a 4chan archive frontend for Asagi).
 
-  - function as an image-based bulletin board software
-  - provide a functional front-end interface for Asagi
+> **Maintenance Status**: This project has been largely abandoned for several years.  
+> The core framework (`foolframe` and related `foolz/*` packages) are no longer actively developed.
 
-Installation and Usage
-----------------------
-The documentation can be viewed at http://foolfuuka.rtfd.org/.
+## Requirements
+
+- **PHP**: 8.1 or higher (8.3 – 8.5 tested)
+- Composer
+
+## Installation
+
+```bash
+composer install -o
+```
+
+See the original documentation for full setup instructions (database configuration, boards, Sphinx, etc.).
+
+Original docs: http://foolfuuka.rtfd.org/ (may be outdated)
+
+## Updating
+
+```bash
+composer update -o
+```

@@ -35,6 +35,7 @@ class MediaThumbnailCreationException extends MediaInsertException {}
 /**
  * Manages Media files and database
  */
+#[\AllowDynamicProperties]
 class Media extends Model
 {
     use PlugSuit;
@@ -173,7 +174,7 @@ class Media extends Model
      * @param  Radix $radix    The Radix in which the Media can be found
      * @param  boolean                       $op       If this media is referred to an opening post
      */
-    public function __construct(\Foolz\FoolFrame\Model\Context $context, CommentBulk $bulk = null)
+    public function __construct(\Foolz\FoolFrame\Model\Context $context, ?CommentBulk $bulk = null)
     {
         parent::__construct($context);
 
@@ -532,6 +533,9 @@ class Media extends Model
      */
     public function getExifData()
     {
+        if (empty($this->media->exif)) {
+            return null;
+        }
         return json_decode($this->media->exif, false);
     }
 

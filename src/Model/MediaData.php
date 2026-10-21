@@ -2,7 +2,7 @@
 
 namespace Foolz\FoolFuuka\Model;
 
-
+#[\AllowDynamicProperties]
 class MediaData extends Data
 {
     public $media_id = 0;

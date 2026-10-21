@@ -1,12 +1,18 @@
 {
     "name": "foolz/foolfuuka",
     "description": "The FoolFuuka Imageboard",
+    "license": "Apache-2.0",
     "authors": [
         {
             "name": "Foolz",
             "email": "support@foolz.us"
         }
     ],
+    "support": {
+        "issues": "https://github.com/pleebe/FoolFuuka/issues",
+        "source": "https://github.com/pleebe/FoolFuuka"
+    },
+    "keywords": ["imageboard", "4chan", "archive", "foolfuuka"],
     "repositories": [
         {
             "type": "vcs",
@@ -18,7 +24,7 @@
         },
         {
             "type": "git",
-            "url": "https://github.com/pleebe/Plugin"
+            "url": "https://github.com/pleebe/plugin"
         },
         {
             "type": "git",
@@ -30,20 +36,34 @@
         },
         {
             "type": "git",
-            "url": "https://github.com/pleebe/Theme"
+            "url": "https://github.com/pleebe/theme"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/pleebe/sphinxql-query-builder"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/pleebe/theme"
+        }
+,
+        {
+            "type": "git",
+            "url": "https://github.com/pleebe/profiler"
         }
     ],
     "require": {
-        "foolz/foolframe": "dev-master",
-        "foolz/inet": "dev-master",
-        "foolz/package": "dev-master",
-        "foolz/plugin": "dev-master",
-        "foolz/theme": "dev-master",
-        "foolz/cache": "dev-master",
-        "foolz/sphinxql-query-builder": "2.0.0",
-        "foolz/profiler": "dev-master",
+        "php": "^8.1",
 
-        "symfony/class-loader": "2.8.*",
+        "foolz/foolframe": "dev-php83-support",
+        "foolz/inet": "dev-master",
+        "foolz/package": "dev-php83-support",
+        "foolz/plugin": "dev-php83-support",
+        "foolz/theme": "dev-php83-support",
+        "foolz/cache": "dev-php83-support",
+        "foolz/sphinxql-query-builder": "dev-php83-support",
+        "foolz/profiler": "dev-php83-support",
+
         "symfony/http-foundation": "2.8.*",
         "symfony/routing": "2.8.*",
         "symfony/http-kernel": "2.8.*",
@@ -53,21 +73,19 @@
         "symfony/console": "2.8.*",
         "symfony/validator": "2.8.*",
 
-        "doctrine/dbal": "2.8.*",
-        "forxer/Gravatar": "2.1.*",
-        "geoip2/geoip2": "2.9.0",
-        "ircmaxell/password-compat": "1.0.*",
+        "doctrine/dbal": "^2.13",
+        "forxer/gravatar": "^2.1",
+        "geoip2/geoip2": "^2.13",
         "jbbcode/jbbcode": "dev-master",
-        "michelf/php-markdown": "1.8.*",
-        "monolog/monolog": "1.23.*",
-        "google/recaptcha": "~1.1",
-        "predis/predis": "1.1.*",
-        "swiftmailer/swiftmailer": "5.3.*",
-        "rych/bytesize": "1.0.*",
+        "michelf/php-markdown": "^1.9 || ^2.0",
+        "monolog/monolog": "^2.9 || ^3.0",
+        "google/recaptcha": "^1.3",
+        "predis/predis": "^1.1 || ^2.0",
+        "rych/bytesize": "^1.0",
 
-        "components/font-awesome": "5.0.6",
-        "components/highlightjs": "9.12.0",
-        "mathjax/mathjax": "2.7.4"
+        "components/font-awesome": "^5.0",
+        "components/highlightjs": "^9.12",
+        "mathjax/mathjax": "^2.7"
     },
     "scripts": {
         "post-install-cmd": [
@@ -79,6 +97,18 @@
     },
     "autoload": {
         "psr-4": {"Foolz\\FoolFuuka\\": "src/"}
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/installers": true
+        },
+        "audit": {
+            "block-insecure": false
+        }
     },
     "extra": {
         "foolfuuka-app-dir": "app",

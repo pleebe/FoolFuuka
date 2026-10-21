@@ -197,7 +197,7 @@ class CommentInsert extends Comment
      * @throws CommentSendingUnallowedCapcodeException
      * @return array error key with explanation to show to user, or success and post row
      */
-    public function p_insert(Media $media = null, $data = [])
+    public function p_insert(?Media $media = null, $data = [])
     {
         if (isset($data['recaptcha2_response'])) {
             $this->recaptcha2_response = $data['recaptcha2_response'];

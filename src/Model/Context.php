@@ -121,7 +121,7 @@ class Context implements ContextInterface
 
         try {
             $theme_name = $request->query->get('theme', $request->cookies->get($this->context->getService('config')->get('foolz/foolframe', 'config', 'config.cookie_prefix').'theme')) ? : $preferences->get('foolfuuka.theme.default');
-            $theme_name_exploded = explode('/', $theme_name);
+            $theme_name_exploded = explode('/', $theme_name ?? '');
 
             // must get rid of the style
             if (count($theme_name_exploded) >= 2) {

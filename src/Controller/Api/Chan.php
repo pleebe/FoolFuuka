@@ -269,8 +269,8 @@ class Chan extends Common
             'name' => $this->preferences->get('foolframe.gen.website_title'),
             'title' => $this->preferences->get('foolframe.gen.index_title'),
             'notices' => $this->preferences->get('foolframe.theme.header_text'),
-            'media_http' => preg_split("/\\r\\n|\\r|\\n/", $this->preferences->get('foolfuuka.boards.media_balancers')),
-            'media_https' => preg_split("/\\r\\n|\\r|\\n/", $this->preferences->get('foolfuuka.boards.media_balancers_https')),
+            'media_http' => $this->splitLines($this->preferences->get('foolfuuka.boards.media_balancers')),
+            'media_https' => $this->splitLines($this->preferences->get('foolfuuka.boards.media_balancers_https')),
             'global_search_enabled' => (bool)$this->preferences->get('foolfuuka.sphinx.global')
         ];
         if ($this->getQuery('theme')) {
@@ -351,6 +351,21 @@ class Chan extends Common
         }
 
         return $this->response->setData($res);
+    }
+
+    /**
+     * Split a preference into non-empty lines. Unset preferences are null.
+     *
+     * @param mixed $value
+     * @return string[]
+     */
+    private function splitLines($value)
+    {
+        if (!is_string($value) || $value === '') {
+            return [];
+        }
+
+        return array_values(array_filter(preg_split('/\r\n|\r|\n/', $value), 'strlen'));
     }
 
     public function get_index()

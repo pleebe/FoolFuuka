@@ -19,6 +19,7 @@ class BanNotFoundException extends BanException {}
 /**
  * Manages the bans
  */
+#[\AllowDynamicProperties]
 class Ban extends Model
 {
     /**

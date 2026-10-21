@@ -2,7 +2,7 @@
 
 namespace Foolz\FoolFuuka\Model;
 
-
+#[\AllowDynamicProperties]
 class CommentData extends Data
 {
     public $doc_id = 0;
